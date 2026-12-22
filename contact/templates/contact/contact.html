@@ -1,0 +1,96 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | St. John's School{% endblock %}
+
+{% block content %}
+
+<section class="contact-page py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="section-tag">GET IN TOUCH</span>
+            <h1 class="section-title mt-3">Contact Our School</h1>
+            <p class="section-description">
+                Have a question? Send us a message.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-5">
+                <div class="contact-info-card">
+
+                    <h3>School Information</h3>
+
+                    <p>
+                        <strong>Address</strong><br>
+                        Professor Colony Lane, Ward No. 9,
+                        Bara Chakia, East Champaran, Bihar - 845412
+                    </p>
+
+                    <p>
+                        <strong>Phone</strong><br>
+                        <a href="tel:+919939927217">+91 99399 27217</a><br>
+                        <a href="tel:+919955382912">+91 99553 82912</a>
+                    </p>
+
+                    <p>
+                        <strong>School Hours</strong><br>
+                        Monday - Friday: 9:00 AM - 2:00 PM<br>
+                        Saturday: 9:00 AM - 12:30 PM<br>
+                        Sunday: Closed
+                    </p>
+
+                    <a
+                        href="https://www.google.com/maps/search/?api=1&query=St.+John%27s+School+Bara+Chakia+East+Champaran+Bihar"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-outline-primary"
+                    >
+                        Get Directions
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="contact-form-card">
+
+                    <h3>Send Us a Message</h3>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        {% for field in form %}
+                            <div class="mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% for error in field.errors %}
+                                    <small class="text-danger">
+                                        {{ error }}
+                                    </small>
+                                {% endfor %}
+
+                            </div>
+                        {% endfor %}
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Send Message
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
