@@ -887,12 +887,13 @@ a {
 
 
 
+
 /* HERO SECTION - DESKTOP */
 .hero-section {
     position: relative;
     min-height: 650px;
     width: 100%;
-    background-image: url("../images/school-banner.jpg");
+    background-image: url("/static/images/school-banner.jpg");
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
@@ -913,36 +914,43 @@ a {
     z-index: 1;
 }
 
+/* HERO CONTENT */
 .hero-container {
     position: relative;
     z-index: 2;
 }
 
-/* MOBILE IMAGE */
-@media (max-width: 767px) {
+/* MOBILE RESPONSIVE */
+@media screen and (max-width: 767px) {
+
     .hero-section {
+        width: 100%;
         min-height: 100svh;
-        background-image: url("../images/school-mobile.jpg");
-        background-size: cover;
-        background-position: center center;
+        min-height: 100vh;
+
+        background-image: url("/static/images/school-mobile.jpg");
+        background-size: contain;
+        background-position: center top;
         background-repeat: no-repeat;
+
+        background-color: #152b49;
+        align-items: flex-end;
     }
 
     .hero-overlay {
         background: linear-gradient(
-            180deg,
-            rgba(0, 0, 0, 0.20),
-            rgba(0, 0, 0, 0.70)
+            to bottom,
+            rgba(0, 0, 0, 0.05),
+            rgba(0, 0, 0, 0.75)
         );
     }
 
     .hero-content {
-        padding-top: 250px;
-        padding-bottom: 40px;
+        padding: 220px 15px 35px;
     }
 
     .hero-section h1 {
-        font-size: 32px;
+        font-size: clamp(25px, 7vw, 32px);
     }
 
     .hero-section p {
@@ -955,22 +963,29 @@ a {
     }
 }
 
+/* SMALL PHONES */
+@media screen and (max-width: 380px) {
 
-@media (max-width: 767px) {
-    .hero-section {
-        background-image: url("/static/images/school-mobile.jpg") !important;
-        background-size: 100% 100% !important;
-        background-position: center !important;
-        background-repeat: no-repeat !important;
-        min-height: 100vh;
+    .hero-content {
+        padding: 180px 12px 25px;
+    }
+
+    .hero-section h1 {
+        font-size: 25px;
+    }
+
+    .hero-section p {
+        font-size: 14px;
     }
 }
 
-@media (min-width: 768px) {
+/* DESKTOP */
+@media screen and (min-width: 768px) {
     .hero-section {
-        background-image: url("/static/images/school-banner.jpg") !important;
+        background-image: url("/static/images/school-banner.jpg");
     }
 }
+
 
 
 
