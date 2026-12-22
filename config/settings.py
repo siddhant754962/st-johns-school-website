@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 SECRET_KEY = os.environ.get(
-    'g!94$vfihkbi7*)tr&9hq*y!ly-qn7tue@p13jvm_&1_$jmta-',
+    'DJANGO_SECRET_KEY',
     'django-insecure-local-development-only'
 )
 
