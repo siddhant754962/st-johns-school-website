@@ -1,6 +1,6 @@
 
 from django.db import models
-
+from cloudinary_storage.storage import RawMediaCloudinaryStorage
 
 class Notice(models.Model):
 
@@ -28,10 +28,11 @@ class Notice(models.Model):
     )
 
     pdf_file = models.FileField(
-        upload_to='notices/pdfs/',
-        blank=True,
-        null=True
-    )
+    upload_to='notices/pdfs/',
+    storage=RawMediaCloudinaryStorage(),
+    blank=True,
+    null=True
+)
 
     expiry_date = models.DateField(
         blank=True,
