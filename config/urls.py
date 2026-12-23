@@ -28,6 +28,7 @@ urlpatterns = [
     path('admissions/', include('admissions.urls')),
     path('gallery/', include('gallery.urls')),
     path('contact/', include('contact.urls')),
+    path('accounts/', include('accounts.urls')),
 ]
 
 if settings.DEBUG:
