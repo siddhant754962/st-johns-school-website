@@ -10,5 +10,7 @@ dependencies = [
     "gunicorn>=27.0.1",
     "pillow>=13.0.0",
     "psycopg[binary]>=3.3.10",
+    "python-dotenv>=1.2.4",
+    "resend>=2.61.1",
     "whitenoise>=6.12.0",
 ]

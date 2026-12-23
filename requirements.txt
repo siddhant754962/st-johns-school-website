@@ -30,14 +30,22 @@ psycopg==3.3.10
     # via st-johns-school-sidd
 psycopg-binary==3.3.10 ; implementation_name != 'pypy'
     # via psycopg
+python-dotenv==1.2.4
+    # via st-johns-school-sidd
 requests==2.34.2
-    # via django-cloudinary-storage
+    # via
+    #   django-cloudinary-storage
+    #   resend
+resend==2.61.1
+    # via st-johns-school-sidd
 six==1.17.0
     # via cloudinary
 sqlparse==0.6.1
     # via django
-typing-extensions==4.16.0 ; python_full_version < '3.13'
-    # via psycopg
+typing-extensions==4.16.0
+    # via
+    #   psycopg
+    #   resend
 tzdata==2026.6 ; sys_platform == 'win32'
     # via
     #   django
