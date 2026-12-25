@@ -1032,4 +1032,182 @@
 <!-- ================= END FOOTER ================= -->
 
 
+
+
+<!-- CUSTOM ST. JOHN'S SCHOOL AI RECEPTIONIST -->
+<style>
+#sj-ai-launcher{position:fixed;right:24px;bottom:24px;z-index:1050;border:0;border-radius:999px;padding:14px 21px;background:linear-gradient(135deg,#0878f9,#063da8);color:#fff;box-shadow:0 12px 35px #0754c955;font-weight:700;display:flex;align-items:center;gap:11px;cursor:pointer}
+#sj-ai-launcher .sj-launch-icon{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ffffff26;font-size:20px}
+#sj-ai-panel{position:fixed;z-index:1051;right:24px;bottom:94px;width:min(430px,calc(100vw - 28px));height:min(690px,calc(100vh - 125px));display:none;flex-direction:column;overflow:hidden;border:1px solid #d9e7ff;border-radius:25px;background:#fff;box-shadow:0 24px 80px #092e6850;font-family:inherit}
+#sj-ai-panel.sj-open{display:flex;animation:sjRise .22s ease-out}
+@keyframes sjRise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.sj-ai-head{position:relative;padding:21px 20px 18px;background:linear-gradient(125deg,#073b9d,#087bfa);color:#fff}
+.sj-ai-headrow{display:flex;align-items:center;gap:13px;padding-right:32px}
+.sj-ai-brandmark{width:49px;height:49px;border:2px solid #ffffff85;border-radius:16px;background:#fff;color:#0753bd;display:grid;place-items:center;font-size:23px;flex:none}
+.sj-ai-head h3{font-size:17px;font-weight:800;margin:0 0 3px;color:#fff}
+.sj-ai-head p{font-size:12px;margin:0;color:#dceaff}
+#sj-ai-close{position:absolute;right:15px;top:13px;border:0;background:#ffffff20;color:#fff;width:33px;height:33px;border-radius:50%;font-size:21px;line-height:1}
+.sj-ai-online{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:11px;color:#e7f1ff}
+.sj-ai-dot{width:8px;height:8px;border-radius:50%;background:#58f0b0;box-shadow:0 0 0 4px #58f0b022}
+#sj-ai-messages{flex:1;overflow-y:auto;padding:17px 15px 12px;background:linear-gradient(180deg,#f6f9ff,#fff);display:flex;flex-direction:column;gap:12px}
+.sj-ai-welcome{align-self:flex-start;max-width:88%;padding:13px 15px;border-radius:4px 17px 17px 17px;background:#eaf1ff;color:#142b59;font-size:13px;line-height:1.55}
+.sj-ai-msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.sj-ai-msg.agent{align-self:flex-start;background:#eaf1ff;color:#142b59;border-bottom-left-radius:5px}
+.sj-ai-msg.user{align-self:flex-end;background:linear-gradient(135deg,#0b78f5,#0750c3);color:#fff;border-bottom-right-radius:5px}
+.sj-ai-controls{padding:15px 17px 17px;border-top:1px solid #e7eefb;background:#fff}
+.sj-ai-status{text-align:center;color:#49658e;font-size:12px;font-weight:700;margin-bottom:13px;min-height:18px}
+.sj-ai-microw{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:14px}
+#sj-ai-mic{width:76px;height:76px;border:0;border-radius:50%;background:linear-gradient(145deg,#1688ff,#0644ba);color:#fff;font-size:27px;box-shadow:0 0 0 9px #dcecff,0 10px 25px #0754c94a;cursor:pointer;transition:.2s}
+#sj-ai-mic.sj-live{background:linear-gradient(145deg,#f04c69,#c51e48);box-shadow:0 0 0 9px #ffe5eb,0 10px 25px #c51e4840}
+.sj-ai-wave{display:flex;align-items:center;gap:3px;height:35px;color:#4a9cff}
+.sj-ai-wave i{display:block;width:3px;height:9px;border-radius:5px;background:currentColor;opacity:.8}
+#sj-ai-panel.sj-speaking .sj-ai-wave i{animation:sjWave .7s ease-in-out infinite alternate}
+#sj-ai-panel.sj-speaking .sj-ai-wave i:nth-child(2n){animation-delay:.18s}#sj-ai-panel.sj-speaking .sj-ai-wave i:nth-child(3n){animation-delay:.35s}
+@keyframes sjWave{to{height:29px;opacity:1}}
+.sj-ai-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.sj-ai-action{border:1px solid #cbdcff;background:#f7faff;color:#174b9b;border-radius:999px;padding:8px 13px;font-size:12px;font-weight:700}
+.sj-ai-action.danger{color:#c12e4c;border-color:#ffd1da;background:#fff8fa}
+.sj-ai-compose{display:flex;gap:8px;margin-top:13px}
+#sj-ai-text{min-width:0;flex:1;border:1px solid #d8e4f7;border-radius:999px;padding:11px 14px;font-size:13px;outline:none}
+#sj-ai-text:focus{border-color:#3187ef;box-shadow:0 0 0 3px #3187ef1c}
+#sj-ai-send{width:42px;height:42px;border:0;border-radius:50%;background:#0868e4;color:#fff;font-size:16px}
+.sj-ai-footnote{text-align:center;font-size:10px;color:#8494ad;margin-top:9px}
+@media(max-width:520px){#sj-ai-launcher{right:14px;bottom:14px;padding:11px 15px}#sj-ai-panel{right:8px;bottom:76px;width:calc(100vw - 16px);height:min(690px,calc(100vh - 92px));border-radius:21px}}
+</style>
+
+<button id="sj-ai-launcher" type="button" aria-label="Open AI receptionist">
+  <span class="sj-launch-icon"><i class="bi bi-headset"></i></span>
+  <span>Talk to AI Receptionist</span>
+  <i class="bi bi-soundwave"></i>
+</button>
+
+<section id="sj-ai-panel" aria-label="St John's School AI Receptionist" aria-hidden="true">
+  <header class="sj-ai-head">
+    <button id="sj-ai-close" type="button" aria-label="Close">×</button>
+    <div class="sj-ai-headrow">
+      <div class="sj-ai-brandmark"><i class="bi bi-mortarboard-fill"></i></div>
+      <div><h3>St. John's School</h3><p>AI Receptionist · Chakia, Bihar</p></div>
+    </div>
+    <div class="sj-ai-online"><span class="sj-ai-dot"></span><span id="sj-ai-connection">Ready to help you</span></div>
+  </header>
+
+  <div id="sj-ai-messages" aria-live="polite">
+    <div class="sj-ai-welcome">Namaste! Welcome to St. John's School. Main aapki kis tarah madad kar sakta hoon? You can speak or type in Hindi or English.</div>
+  </div>
+
+  <div class="sj-ai-controls">
+    <div class="sj-ai-status" id="sj-ai-status" role="status">Tap the microphone to start a live conversation</div>
+    <div class="sj-ai-microw">
+      <div class="sj-ai-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <button id="sj-ai-mic" type="button" aria-label="Start voice conversation"><i class="bi bi-mic-fill"></i></button>
+      <div class="sj-ai-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="sj-ai-actions">
+      <button class="sj-ai-action" id="sj-ai-mute" type="button" disabled><i class="bi bi-mic-mute"></i> Mute</button>
+      <button class="sj-ai-action danger" id="sj-ai-end" type="button" disabled><i class="bi bi-stop-fill"></i> End call</button>
+    </div>
+    <form class="sj-ai-compose" id="sj-ai-form">
+      <input id="sj-ai-text" type="text" placeholder="Type your message..." autocomplete="off" aria-label="Type a message">
+      <button id="sj-ai-send" type="submit" aria-label="Send message"><i class="bi bi-send-fill"></i></button>
+    </form>
+    <div class="sj-ai-footnote">Powered by ElevenLabs · Please avoid sharing sensitive personal information</div>
+  </div>
+</section>
+
+<script type="module">
+import { Conversation } from 'https://esm.sh/@elevenlabs/client';
+
+const AGENT_ID = 'agent_9801manmb3qyfgtrq52axhnwjz5b';
+const panel = document.getElementById('sj-ai-panel');
+const launcher = document.getElementById('sj-ai-launcher');
+const closeBtn = document.getElementById('sj-ai-close');
+const micBtn = document.getElementById('sj-ai-mic');
+const muteBtn = document.getElementById('sj-ai-mute');
+const endBtn = document.getElementById('sj-ai-end');
+const statusEl = document.getElementById('sj-ai-status');
+const connectionEl = document.getElementById('sj-ai-connection');
+const messages = document.getElementById('sj-ai-messages');
+const form = document.getElementById('sj-ai-form');
+const textInput = document.getElementById('sj-ai-text');
+let conversation = null;
+let muted = false;
+let lastUserText = '';
+
+function setStatus(text){ statusEl.textContent = text; }
+function addMessage(text, role){
+  if(!text || !String(text).trim()) return;
+  const item = document.createElement('div');
+  item.className = `sj-ai-msg ${role}`;
+  item.textContent = String(text);
+  messages.appendChild(item);
+  messages.scrollTop = messages.scrollHeight;
+}
+function openPanel(){ panel.classList.add('sj-open'); panel.setAttribute('aria-hidden','false'); launcher.style.display='none'; }
+function closePanel(){ panel.classList.remove('sj-open'); panel.classList.remove('sj-speaking'); panel.setAttribute('aria-hidden','true'); launcher.style.display='flex'; }
+function resetControls(){
+  conversation = null; muted = false; micBtn.classList.remove('sj-live');
+  micBtn.innerHTML='<i class="bi bi-mic-fill"></i>'; micBtn.setAttribute('aria-label','Start voice conversation');
+  muteBtn.disabled=true; muteBtn.innerHTML='<i class="bi bi-mic-mute"></i> Mute';
+  endBtn.disabled=true; panel.classList.remove('sj-speaking');
+  connectionEl.textContent='Ready to help you'; setStatus('Tap the microphone to start a live conversation');
+}
+launcher.addEventListener('click',openPanel);
+closeBtn.addEventListener('click',closePanel);
+
+micBtn.addEventListener('click', async () => {
+  if(conversation) return;
+  openPanel(); setStatus('Connecting… please allow microphone access'); connectionEl.textContent='Connecting'; micBtn.disabled=true;
+  try {
+    await navigator.mediaDevices.getUserMedia({audio:true});
+    conversation = await Conversation.startSession({
+      agentId: AGENT_ID,
+      connectionType: 'webrtc',
+      onConnect: () => { connectionEl.textContent='Connected · You are live'; setStatus('Listening… speak naturally'); micBtn.classList.add('sj-live'); micBtn.innerHTML='<i class="bi bi-soundwave"></i>'; micBtn.setAttribute('aria-label','Voice conversation active'); muteBtn.disabled=false; endBtn.disabled=false; },
+      onDisconnect: () => { resetControls(); },
+      onError: (error) => { console.error('ElevenLabs conversation error:',error); setStatus('Connection issue. Please try again.'); },
+      onModeChange: (mode) => { const value = mode?.mode || mode; const speaking = value === 'speaking'; panel.classList.toggle('sj-speaking',speaking); setStatus(speaking ? 'AI is speaking… you can interrupt anytime' : 'Listening… speak naturally'); },
+      onMessage: (message) => {
+        const text = message?.message || message?.text || message?.transcript || '';
+        const source = message?.source || message?.role || message?.type || '';
+        if(!text) return;
+        if(/user|input|transcript/i.test(String(source))) addMessage(text,'user');
+        else if(/agent|assistant|response|output|\bai\b/i.test(String(source))) addMessage(text,'agent');
+      }
+    });
+  } catch(error) {
+    console.error(error); resetControls();
+    setStatus(error?.name === 'NotAllowedError' ? 'Microphone permission denied. Allow microphone access and try again.' : 'Could not connect. Check agent access and try again.');
+  } finally { micBtn.disabled=false; }
+});
+
+muteBtn.addEventListener('click', () => {
+  if(!conversation) return;
+  muted = !muted; conversation.setMicMuted(muted);
+  muteBtn.innerHTML = muted ? '<i class="bi bi-mic-fill"></i> Unmute' : '<i class="bi bi-mic-mute"></i> Mute';
+  setStatus(muted ? 'Microphone muted' : 'Listening… speak naturally');
+});
+endBtn.addEventListener('click', async () => {
+  if(!conversation) return;
+  const active = conversation;
+  setStatus('Ending conversation…');
+  try { await active.endSession(); } catch(error) { console.warn(error); }
+  resetControls();
+});
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const value = textInput.value.trim();
+  if(!value) return;
+  if(!conversation){ setStatus('Start a voice session first to use live chat.'); return; }
+  lastUserText = value; addMessage(value,'user');
+  try { conversation.sendUserMessage(value); textInput.value=''; }
+  catch(error){ console.error(error); setStatus('Message could not be sent. Please try again.'); }
+});
+textInput.addEventListener('input', () => { if(conversation) conversation.sendUserActivity(); });
+
+// Keep the panel usable on small screens and avoid leaving a microphone session running when closed.
+window.addEventListener('beforeunload', () => { if(conversation) conversation.endSession(); });
+</script>
+
+
 {% endblock %}
