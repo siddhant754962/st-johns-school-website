@@ -1072,7 +1072,29 @@
 #sj-ai-text:focus{border-color:#3187ef;box-shadow:0 0 0 3px #3187ef1c}
 #sj-ai-send{width:42px;height:42px;border:0;border-radius:50%;background:#0868e4;color:#fff;font-size:16px}
 .sj-ai-footnote{text-align:center;font-size:10px;color:#8494ad;margin-top:9px}
-@media(max-width:520px){#sj-ai-launcher{right:14px;bottom:14px;padding:11px 15px}#sj-ai-panel{right:8px;bottom:76px;width:calc(100vw - 16px);height:min(690px,calc(100vh - 92px));border-radius:21px}}
+@media(max-width:520px){
+  #sj-ai-launcher{right:12px;bottom:12px;padding:8px 12px;gap:7px;font-size:12px}
+  #sj-ai-launcher .sj-launch-icon{width:30px;height:30px;font-size:16px}
+  #sj-ai-panel{right:8px;bottom:62px;width:min(340px,calc(100vw - 16px));height:min(560px,calc(100dvh - 78px));border-radius:18px}
+  .sj-ai-head{padding:13px 14px 11px}
+  .sj-ai-brandmark{width:39px;height:39px;border-radius:12px;font-size:19px}
+  .sj-ai-head h3{font-size:15px}.sj-ai-head p{font-size:11px}
+  .sj-ai-online{margin-top:9px;font-size:10px}
+  #sj-ai-messages{padding:11px 10px 9px;gap:9px}
+  .sj-ai-welcome,.sj-ai-msg{font-size:12px;padding:9px 11px;line-height:1.45}
+  .sj-ai-controls{padding:10px 11px 11px}
+  .sj-ai-status{font-size:10px;margin-bottom:8px;min-height:15px}
+  .sj-ai-microw{gap:12px;margin-bottom:10px}
+  #sj-ai-mic{width:56px;height:56px;font-size:21px;box-shadow:0 0 0 6px #dcecff,0 7px 17px #0754c94a}
+  #sj-ai-mic.sj-live{box-shadow:0 0 0 6px #ffe5eb,0 7px 17px #c51e4840}
+  .sj-ai-wave{height:25px}.sj-ai-wave i{width:2px}
+  .sj-ai-action{padding:6px 10px;font-size:11px}
+  .sj-ai-compose{margin-top:9px;gap:6px}
+  #sj-ai-text{padding:9px 12px;font-size:12px}
+  #sj-ai-send{width:36px;height:36px;font-size:14px}
+  .sj-ai-footnote{font-size:9px;margin-top:7px}
+}
+@media(max-height:620px) and (max-width:520px){#sj-ai-panel{height:calc(100dvh - 70px)}.sj-ai-head{padding-top:9px;padding-bottom:8px}.sj-ai-microw{margin-bottom:6px}#sj-ai-mic{width:48px;height:48px}}
 </style>
 
 <button id="sj-ai-launcher" type="button" aria-label="Open AI receptionist">
@@ -1130,6 +1152,7 @@ const messages = document.getElementById('sj-ai-messages');
 const form = document.getElementById('sj-ai-form');
 const textInput = document.getElementById('sj-ai-text');
 let conversation = null;
+let textConversation = null;
 let muted = false;
 let lastUserText = '';
 
@@ -1156,8 +1179,9 @@ closeBtn.addEventListener('click',closePanel);
 
 micBtn.addEventListener('click', async () => {
   if(conversation) return;
-  openPanel(); setStatus('Connecting… please allow microphone access'); connectionEl.textContent='Connecting'; micBtn.disabled=true;
+  openPanel(); setStatus('Connecting voice… please allow microphone access'); connectionEl.textContent='Connecting voice'; micBtn.disabled=true;
   try {
+    if(textConversation){ try { await textConversation.endSession(); } catch(e) { console.warn(e); } textConversation=null; }
     await navigator.mediaDevices.getUserMedia({audio:true});
     conversation = await Conversation.startSession({
       agentId: AGENT_ID,
@@ -1194,19 +1218,58 @@ endBtn.addEventListener('click', async () => {
   resetControls();
 });
 
-form.addEventListener('submit', (event) => {
+async function startTextChat(){
+  if(textConversation) return textConversation;
+  connectionEl.textContent='Text chat connected';
+  setStatus('Connecting text chat…');
+  textConversation = await Conversation.startSession({
+    agentId: AGENT_ID,
+    textOnly: true,
+    onConnect: () => { connectionEl.textContent='Chat ready · Voice optional'; setStatus('Type your question in Hindi or English'); },
+    onDisconnect: () => { textConversation=null; },
+    onError: (error) => { console.error('ElevenLabs text chat error:',error); setStatus('Chat connection issue. Please try again.'); },
+    onMessage: (message) => {
+      const text = message?.message || message?.text || message?.transcript || message?.content || '';
+      const source = message?.source || message?.role || message?.type || '';
+      if(!text) return;
+      if(/user|input|transcript/i.test(String(source))) addMessage(text,'user');
+      else if(/agent|assistant|response|output|\bai\b/i.test(String(source))) addMessage(text,'agent');
+      else addMessage(text,'agent');
+    }
+  });
+  return textConversation;
+}
+
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const value = textInput.value.trim();
   if(!value) return;
-  if(!conversation){ setStatus('Start a voice session first to use live chat.'); return; }
-  lastUserText = value; addMessage(value,'user');
-  try { conversation.sendUserMessage(value); textInput.value=''; }
-  catch(error){ console.error(error); setStatus('Message could not be sent. Please try again.'); }
+  lastUserText = value;
+  addMessage(value,'user');
+  textInput.value='';
+  const sendBtn = document.getElementById('sj-ai-send');
+  sendBtn.disabled=true;
+  try {
+    if(conversation){
+      conversation.sendUserMessage(value);
+      setStatus('Message sent · You can keep speaking too');
+    } else {
+      const chat = await startTextChat();
+      chat.sendUserMessage(value);
+      setStatus('Message sent · Waiting for reply…');
+    }
+  } catch(error) {
+    console.error(error);
+    setStatus('Message could not be sent. Please try again.');
+  } finally { sendBtn.disabled=false; }
 });
-textInput.addEventListener('input', () => { if(conversation) conversation.sendUserActivity(); });
+textInput.addEventListener('input', () => {
+  if(conversation) conversation.sendUserActivity();
+  else if(textConversation) textConversation.sendUserActivity();
+});
 
 // Keep the panel usable on small screens and avoid leaving a microphone session running when closed.
-window.addEventListener('beforeunload', () => { if(conversation) conversation.endSession(); });
+window.addEventListener('beforeunload', () => { if(conversation) conversation.endSession(); if(textConversation) textConversation.endSession(); });
 </script>
 
 
