@@ -1,8 +1,18 @@
 # St. John's School Website
 
-A responsive school website and content-management platform for **St. John's School, Barachakia**. The project combines a public-facing website, a Django administration panel, persistent cloud media storage, email-based administrator password recovery, and an AI-powered voice and text receptionist.
+A responsive school website and content-management platform for **St. John's School, Barachakia**.
 
-\<p align="center">   \<strong>Live Website:\</strong>\<br>   [https://st-johns-school-website.onrender.com/](https://st-johns-school-website.onrender.com/)   \<br>   \<strong>Source Code:\</strong>\<br>   [https://github.com/siddhant754962/st-johns-school-website](https://github.com/siddhant754962/st-johns-school-website) \</p>
+<p align="center">
+  <strong>Live Website</strong><br>
+  <a href="https://st-johns-school-website.onrender.com/" target="_blank">
+    st-johns-school-website.onrender.com
+  </a>
+  <br><br>
+  <strong>Source Code</strong><br>
+  <a href="https://github.com/siddhant754962/st-johns-school-website" target="_blank">
+    GitHub Repository
+  </a>
+</p>
 
 ---
 
